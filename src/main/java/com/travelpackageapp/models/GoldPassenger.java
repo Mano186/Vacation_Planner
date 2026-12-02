@@ -21,7 +21,7 @@ public class GoldPassenger extends Passenger {
         return false;
     }
 
-    private double getBalance() {
+    public double getBalance() {
         return 0;
     }
 }
