@@ -2,6 +2,12 @@ package com.travelpackageapp.models;
 
 public class PremiumPassenger extends Passenger {
 
+    // Constructor required by the test
+    public PremiumPassenger(String name, int passengerNumber) {
+        super(name, passengerNumber, 0);
+    }
+
+    // Optional constructor if you also want to provide a balance
     public PremiumPassenger(String name, int passengerNumber, double balance) {
         super(name, passengerNumber, balance);
     }
