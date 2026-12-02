@@ -16,15 +16,15 @@ public class UserDAO {
              PreparedStatement statement = connection.prepareStatement(query)) {
 
             statement.setString(1, username);
-            ResultSet resultSet = statement.executeQuery();
-
-            if (resultSet.next()) {
-                int id = resultSet.getInt("id");
-                String password = resultSet.getString("password");
-                return new User(id, username, password);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    int id = resultSet.getInt("id");
+                    String password = resultSet.getString("password");
+                    return new User(id, username, password);
+                }
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("Unable to retrieve the user account.", e);
         }
         return null;
     }
@@ -39,9 +39,11 @@ public class UserDAO {
             int rowsInserted = statement.executeUpdate();
             return rowsInserted > 0;
         } catch (SQLException e) {
-            e.printStackTrace();
+            if ("23000".equals(e.getSQLState())) {
+                return false;
+            }
+            throw new IllegalStateException("Unable to create the user account.", e);
         }
-        return false;
     }
 
 }

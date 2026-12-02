@@ -20,12 +20,13 @@ JavaFX window is available in your browser through noVNC.
    docker compose ps
    ```
 
-4. Open **http://localhost:6080/vnc.html?autoconnect=true&resize=remote**.
+4. Open **http://localhost:6080/vnc.html?autoconnect=true&resize=scale**.
 
 Compose initializes the application tables on the first database startup and
 stores database files in the `mysql-data` volume. Register a user using the
-Sign Up button, then use Login. The Admin table is empty until an administrator
-is added to the database.
+Create account button, then use Log in. The Admin button on the home screen
+opens admin sign-in; use Cancel or Escape to return. The Admin table is empty
+until an administrator is added to the database.
 
 To see startup output:
 

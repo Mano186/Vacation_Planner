@@ -1,35 +1,44 @@
 package com.travelpackageapp.controllers;
 
-import com.travelpackageapp.models.Package;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.stage.Stage;
-import com.travelpackageapp.views.DashboardView;
 import com.travelpackageapp.dao.UserDAO;
 import com.travelpackageapp.models.User;
-
-import java.util.jar.Attributes;
+import com.travelpackageapp.views.DashboardView;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
 public class LoginController {
-    private UserDAO userDAO = new UserDAO();
+    private final UserDAO userDAO = new UserDAO();
+    private final Stage primaryStage;
+    private final Runnable onBack;
 
-    public void handleLoginButtonClick(String username, String password, Stage loginStage) {
-        User user = userDAO.getUserByUsername(username);
+    public LoginController(Stage primaryStage, Runnable onBack) {
+        this.primaryStage = primaryStage;
+        this.onBack = onBack;
+    }
 
-        if (user != null && user.getPassword().equals(password)) {
-            DashboardView dashboardView = new DashboardView();
-            String LoginnedUSer = String.valueOf(user);
-            Stage primaryStage = (Stage) Stage.getWindows().filtered(window -> window.isShowing()).get(0);
-            Scene dashboardScene = dashboardView.getView(primaryStage);
-            primaryStage.setScene(dashboardScene);
-            loginStage.close(); // Close the login window
-        } else {
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Invalid");
-                alert.setHeaderText(null);
-                alert.setContentText("INVALID USERNAME or PASSWORD")  ;
-                alert.showAndWait();
-
+    public void handleLoginButtonClick(String username, String password, Label feedback) {
+        String normalizedUsername = username == null ? "" : username.trim();
+        if (normalizedUsername.isEmpty() || password == null || password.isEmpty()) {
+            feedback.setText("Enter both your username and password.");
+            return;
         }
+
+        try {
+            User user = userDAO.getUserByUsername(normalizedUsername);
+            if (user == null || !user.getPassword().equals(password)) {
+                feedback.setText("That username and password do not match.");
+                return;
+            }
+
+            DashboardView dashboardView = new DashboardView(normalizedUsername);
+            dashboardView.getView(primaryStage);
+        } catch (IllegalStateException e) {
+            System.err.println("Unable to log in: " + e.getMessage());
+            feedback.setText("Unable to connect to the account service. Please try again.");
+        }
+    }
+
+    public void goBack() {
+        onBack.run();
     }
 }

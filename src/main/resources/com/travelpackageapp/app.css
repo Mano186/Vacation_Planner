@@ -1,0 +1,172 @@
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+    -fx-background-color: #f4f7fb;
+}
+
+.app-root {
+    -fx-background-color: #f4f7fb;
+}
+
+.navigation {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e5eaf1 transparent;
+}
+
+.brand {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #123b43;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-padding: 11px 18px;
+    -fx-background-radius: 9px;
+}
+
+.button-primary {
+    -fx-background-color: #087f75;
+    -fx-text-fill: white;
+}
+
+.button-primary:hover {
+    -fx-background-color: #06695f;
+}
+
+.button-secondary {
+    -fx-background-color: #edf4f3;
+    -fx-text-fill: #12534d;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #dcebe8;
+}
+
+.button-text {
+    -fx-background-color: transparent;
+    -fx-text-fill: #40545c;
+}
+
+.button-text:hover {
+    -fx-background-color: #edf1f5;
+}
+
+.button-light {
+    -fx-background-color: white;
+    -fx-text-fill: #075e57;
+    -fx-font-size: 15px;
+}
+
+.button-light:hover {
+    -fx-background-color: #e9f4f2;
+}
+
+.hero-card {
+    -fx-background-color: linear-gradient(to right, #0b625d, #167d77);
+    -fx-background-radius: 24px;
+}
+
+.hero-eyebrow {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #b7e5d9;
+}
+
+.hero-title {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.hero-description {
+    -fx-font-size: 16px;
+    -fx-text-fill: #e2f2ef;
+    -fx-line-spacing: 4px;
+}
+
+.section-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #183b43;
+}
+
+.feature-card, .auth-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-color: #e6ebf0;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(22, 52, 65, 0.07), 16, 0.1, 0, 4);
+}
+
+.feature-number {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #087f75;
+}
+
+.feature-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #183b43;
+}
+
+.feature-description, .footer-text {
+    -fx-text-fill: #667780;
+}
+
+.app-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.app-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.auth-root {
+    -fx-background-color: linear-gradient(to bottom right, #eaf3f3, #f6f8fb);
+}
+
+.auth-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #183b43;
+}
+
+.auth-subtitle {
+    -fx-text-fill: #667780;
+}
+
+.text-field, .password-field {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 9px;
+    -fx-border-color: #d8e1e8;
+    -fx-border-radius: 9px;
+    -fx-padding: 12px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #087f75;
+    -fx-background-color: white;
+}
+
+.form-message {
+    -fx-text-fill: #b42318;
+}
+
+.form-message-success {
+    -fx-text-fill: #087f47;
+}
+
+.dialog-root {
+    -fx-background-color: #f4f7fb;
+}
+
+.dialog-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-padding: 28px;
+}

@@ -1,11 +1,10 @@
 package com.travelpackageapp.views;
 
-import com.travelpackageapp.dao.UserDAO;
-import com.travelpackageapp.models.User;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -18,6 +17,10 @@ public class DashboardView {
     private String username;
 
     public DashboardView() {
+        this("");
+    }
+
+    public DashboardView(String username) {
         this.username = username;
     }
 
@@ -36,6 +39,7 @@ public class DashboardView {
         Button bookingsButton = new Button("Bookings");
         Button activitiesButton = new Button("Activities");
         Button paymentsButton = new Button("Payments");
+        Button logoutButton = new Button("Sign out");
 
         String sidebarButtonStyle = "-fx-background-color: #34495e; -fx-text-fill: white; -fx-padding: 10px 20px; -fx-font-size: 14px; -fx-border-radius: 5px; -fx-background-radius: 5px;";
         String sidebarButtonHoverStyle = "-fx-background-color: #1abc9c;-fx-text-fill: white; -fx-padding: 10px 20px; -fx-font-size: 14px; -fx-border-radius: 5px; -fx-background-radius: 5px;";
@@ -56,7 +60,14 @@ public class DashboardView {
         paymentsButton.setOnMouseEntered(e -> paymentsButton.setStyle(sidebarButtonHoverStyle));
         paymentsButton.setOnMouseExited(e -> paymentsButton.setStyle(sidebarButtonStyle));
 
-        sidebar.getChildren().addAll(packagesButton, bookingsButton, activitiesButton, paymentsButton);
+        sidebar.getChildren().addAll(packagesButton, bookingsButton, activitiesButton, paymentsButton, logoutButton);
+        logoutButton.setOnAction(event -> {
+            MainPageView homeView = new MainPageView(primaryStage);
+            Scene homeScene = new Scene(homeView.getView(), 940, 660);
+            MainPageView.applyStyles(homeScene);
+            primaryStage.setTitle("VacationBook");
+            primaryStage.setScene(homeScene);
+        });
 
         // Main content
         VBox mainContent = new VBox();
@@ -84,6 +95,7 @@ public class DashboardView {
         paymentsButton.setOnAction(event -> controller.handlePaymentsButtonClick(mainContent));
 
         Scene scene = new Scene(hbox, 800, 600);
+        AppStyles.apply(scene);
         primaryStage.setScene(scene);
         primaryStage.setTitle("VacationBook Dashboard");
         primaryStage.show();

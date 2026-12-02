@@ -4,6 +4,7 @@ import com.travelpackageapp.dao.AdminLoginDAO;
 import com.travelpackageapp.views.AddPackageView;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class AdminLoginController {
@@ -19,10 +20,13 @@ public class AdminLoginController {
     public void showAddPackageDialog(Stage primaryStage) {
 
         Stage stage = new Stage(); // Create a new Stage instance
+        stage.initOwner(primaryStage);
+        stage.initModality(Modality.WINDOW_MODAL);
         AdminLoginController adminLoginController = new AdminLoginController();
         AddPackageView addPackageView = new AddPackageView(adminLoginController);
 
         Scene addPackageScene = new Scene(addPackageView.getView(), 400, 400);
+        com.travelpackageapp.views.AppStyles.apply(addPackageScene);
         stage.setScene(addPackageScene);
         stage.show();
     }

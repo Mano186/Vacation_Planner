@@ -26,7 +26,7 @@ public class DatabaseConnection {
         try {
             return DriverManager.getConnection(URL, USER, PASSWORD);
         } catch (SQLException e) {
-            throw new RuntimeException("Error connecting to the database", e);
+            throw new IllegalStateException("Error connecting to the database", e);
         }
     }
 

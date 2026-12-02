@@ -1,6 +1,5 @@
 package com.travelpackageapp;
 
-import com.travelpackageapp.views.AdminLoginView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -11,7 +10,10 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         MainPageView mainPageView = new MainPageView(primaryStage);
-        Scene scene = new Scene(mainPageView.getView(), 800, 600);
+        Scene scene = new Scene(mainPageView.getView(), 940, 660);
+        MainPageView.applyStyles(scene);
+        primaryStage.setMinWidth(720);
+        primaryStage.setMinHeight(520);
         primaryStage.setScene(scene);
         primaryStage.setTitle("VacationBook Main Page");
         primaryStage.show();

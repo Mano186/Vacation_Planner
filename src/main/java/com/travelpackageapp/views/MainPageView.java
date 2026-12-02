@@ -1,83 +1,128 @@
 package com.travelpackageapp.views;
 
+import com.travelpackageapp.controllers.MainPageController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.layout.*;
-import javafx.scene.text.Font;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import com.travelpackageapp.controllers.MainPageController;
-
-import java.util.Objects;
 
 public class MainPageView {
-    private MainPageController controller;
+    private final MainPageController controller;
 
     public MainPageView(Stage primaryStage) {
         this.controller = new MainPageController(primaryStage);
     }
 
-    public VBox getView() {
-        VBox vbox = new VBox();
-        vbox.setSpacing(20);
-        vbox.setPadding(new Insets(20));
-        vbox.setAlignment(Pos.TOP_CENTER);
-        vbox.setStyle("-fx-background-color: #f0f0f0;");
+    public BorderPane getView() {
+        BorderPane root = new BorderPane();
+        root.getStyleClass().add("app-root");
 
-        // Header
-        HBox header = new HBox();
-        header.setSpacing(10);
-        header.setAlignment(Pos.CENTER_LEFT);
-        header.setPadding(new Insets(10, 20, 10, 20));
-        header.setStyle("-fx-background-color: #2c3e50; -fx-padding: 10px;");
+        Label brand = new Label("VacationBook");
+        brand.getStyleClass().add("brand");
 
-        Label logoLabel = new Label("VacationBook");
-        logoLabel.setFont(new Font("Arial", 24));
-        logoLabel.setStyle("-fx-text-fill: #ecf0f1;");
-
-        HBox spacer = new HBox();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-
-        Button loginButton = new Button("Login");
-        Button signupButton = new Button("Sign Up");
-        loginButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: #ecf0f1;");
-        signupButton.setStyle("-fx-background-color: #3498db; -fx-text-fill: #ecf0f1;");
-
-        HBox buttonBox = new HBox(10);
-        buttonBox.setAlignment(Pos.CENTER_RIGHT);
-        buttonBox.getChildren().addAll(loginButton, signupButton);
-
-        header.getChildren().addAll(logoLabel, spacer, buttonBox);
-
-        vbox.getChildren().add(header);
-
-        // Load image
-        try {
-            String imagePath = "/com/travelpackageapp/assets/main.png";
-            System.out.println("Loading image from: " + imagePath);  // Print the image path for debugging
-
-            Image image = new Image(Objects.requireNonNull(getClass().getResource(imagePath)).toExternalForm());
-            System.out.println("Image loaded successfully.");  // Print success message
-
-            BackgroundSize backgroundSize = new BackgroundSize(100, 100, true, true, true, false);
-            BackgroundImage backgroundImage = new BackgroundImage(
-                    image,
-                    BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT,
-                    BackgroundPosition.CENTER, backgroundSize);
-
-            vbox.setBackground(new Background(backgroundImage));
-        } catch (Exception e) {
-            System.out.println("Error loading image: " + e.getMessage());
-            e.printStackTrace();
-        }
-
-        // Button actions
+        Button loginButton = new Button("Log in");
+        loginButton.getStyleClass().add("button-secondary");
         loginButton.setOnAction(event -> controller.handleLoginButtonClick());
+
+        Button signupButton = new Button("Create account");
+        signupButton.getStyleClass().add("button-primary");
         signupButton.setOnAction(event -> controller.handleSignupButtonClick());
 
-        return vbox;
+        Button adminButton = new Button("Admin");
+        adminButton.getStyleClass().add("button-text");
+        adminButton.setOnAction(event -> controller.handleAdminLoginButtonClick());
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox navigation = new HBox(12, brand, spacer, adminButton, loginButton, signupButton);
+        navigation.setAlignment(Pos.CENTER_LEFT);
+        navigation.setPadding(new Insets(16, 36, 16, 36));
+        navigation.getStyleClass().add("navigation");
+        root.setTop(navigation);
+
+        Label eyebrow = new Label("YOUR NEXT GREAT STORY STARTS HERE");
+        eyebrow.getStyleClass().add("hero-eyebrow");
+
+        Label headline = new Label("Make room for\nsomewhere new.");
+        headline.getStyleClass().add("hero-title");
+        headline.setWrapText(true);
+
+        Label description = new Label(
+                "Discover thoughtfully planned trips, find your next destination, "
+                        + "and bring every part of your journey together.");
+        description.getStyleClass().add("hero-description");
+        description.setWrapText(true);
+        description.setMaxWidth(620);
+
+        Button exploreButton = new Button("Log in to explore packages");
+        exploreButton.getStyleClass().add("button-light");
+        exploreButton.setOnAction(event -> controller.handleLoginButtonClick());
+
+        VBox hero = new VBox(18, eyebrow, headline, description, exploreButton);
+        hero.setAlignment(Pos.CENTER_LEFT);
+        hero.setPadding(new Insets(54, 60, 54, 60));
+        hero.getStyleClass().add("hero-card");
+
+        Label sectionTitle = new Label("A better way to plan");
+        sectionTitle.getStyleClass().add("section-title");
+
+        HBox features = new HBox(18,
+                featureCard("01", "Find your place", "Browse destinations and curated travel packages."),
+                featureCard("02", "Plan with ease", "Keep trip details and activities together."),
+                featureCard("03", "Travel your way", "Create an account to manage your bookings."));
+        features.setAlignment(Pos.CENTER);
+
+        VBox content = new VBox(28, hero, sectionTitle, features);
+        content.setPadding(new Insets(36));
+        content.setMaxWidth(1120);
+        content.setAlignment(Pos.TOP_CENTER);
+
+        ScrollPane scrollPane = new ScrollPane(content);
+        scrollPane.setFitToWidth(true);
+        scrollPane.getStyleClass().add("app-scroll");
+        root.setCenter(scrollPane);
+
+        Text footer = new Text("VacationBook  ·  Find a little more wonder.");
+        footer.getStyleClass().add("footer-text");
+        HBox footerBox = new HBox(footer);
+        footerBox.setAlignment(Pos.CENTER);
+        footerBox.setPadding(new Insets(14));
+        root.setBottom(footerBox);
+
+        return root;
+    }
+
+    public static void applyStyles(Scene scene) {
+        AppStyles.apply(scene);
+    }
+
+    private VBox featureCard(String number, String title, String description) {
+        Label numberLabel = new Label(number);
+        numberLabel.getStyleClass().add("feature-number");
+
+        Label titleLabel = new Label(title);
+        titleLabel.getStyleClass().add("feature-title");
+
+        Label descriptionLabel = new Label(description);
+        descriptionLabel.getStyleClass().add("feature-description");
+        descriptionLabel.setWrapText(true);
+
+        VBox card = new VBox(12, numberLabel, titleLabel, descriptionLabel);
+        card.setAlignment(Pos.TOP_LEFT);
+        card.setPadding(new Insets(22));
+        card.setMaxWidth(Double.MAX_VALUE);
+        card.getStyleClass().add("feature-card");
+        HBox.setHgrow(card, Priority.ALWAYS);
+        return card;
     }
 }

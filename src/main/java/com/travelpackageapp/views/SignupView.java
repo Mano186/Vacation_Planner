@@ -1,44 +1,88 @@
 package com.travelpackageapp.views;
 
-import javafx.scene.layout.VBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
-import javafx.scene.control.PasswordField;
+import com.travelpackageapp.controllers.SignupController;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.text.Font;
-import com.travelpackageapp.controllers.SignupController;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+
+import java.util.function.Consumer;
 
 public class SignupView {
-    private SignupController controller = new SignupController();
+    private final SignupController controller = new SignupController();
+    private final Consumer<String> onRegistered;
+    private final Runnable onBack;
+    private final Runnable onLogin;
 
-    public VBox getView() {
-        VBox vbox = new VBox();
-        vbox.setSpacing(20);
-        vbox.setPadding(new Insets(20));
-        vbox.setAlignment(Pos.CENTER);
+    public SignupView(Consumer<String> onRegistered, Runnable onBack, Runnable onLogin) {
+        this.onRegistered = onRegistered;
+        this.onBack = onBack;
+        this.onLogin = onLogin;
+    }
 
-        // Signup Form
-        Label titleLabel = new Label("Sign Up");
-        titleLabel.setFont(new Font("Arial", 24));
+    public BorderPane getView() {
+        BorderPane root = new BorderPane();
+        root.getStyleClass().add("auth-root");
+
+        Label brand = new Label("VacationBook");
+        brand.getStyleClass().add("brand");
+        Button backButton = new Button("← Home");
+        backButton.getStyleClass().add("button-text");
+        backButton.setOnAction(event -> onBack.run());
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        HBox header = new HBox(brand, spacer, backButton);
+        header.setAlignment(Pos.CENTER_LEFT);
+        header.setPadding(new Insets(16, 36, 16, 36));
+        root.setTop(header);
+
+        Label title = new Label("Start planning");
+        title.getStyleClass().add("auth-title");
+        Label subtitle = new Label("Create an account to keep your travel plans together.");
+        subtitle.getStyleClass().add("auth-subtitle");
 
         TextField usernameField = new TextField();
-        usernameField.setPromptText("Username");
-        usernameField.setPadding(new Insets(10));
+        usernameField.setPromptText("Choose a username");
+        usernameField.setMaxWidth(Double.MAX_VALUE);
 
         PasswordField passwordField = new PasswordField();
-        passwordField.setPromptText("Password");
-        passwordField.setPadding(new Insets(10));
+        passwordField.setPromptText("Password (at least 8 characters)");
+        passwordField.setMaxWidth(Double.MAX_VALUE);
 
-        Button signupButton = new Button("Sign Up");
-        signupButton.setPadding(new Insets(10, 20, 10, 20));
+        Label feedback = new Label();
+        feedback.getStyleClass().add("form-message");
+        feedback.setWrapText(true);
 
-        vbox.getChildren().addAll(titleLabel, usernameField, passwordField, signupButton);
+        Button signupButton = new Button("Create account");
+        signupButton.getStyleClass().add("button-primary");
+        signupButton.setMaxWidth(Double.MAX_VALUE);
+        signupButton.setOnAction(event -> controller.handleSignupButtonClick(
+                usernameField.getText(), passwordField.getText(), feedback, onRegistered));
+        passwordField.setOnAction(event -> controller.handleSignupButtonClick(
+                usernameField.getText(), passwordField.getText(), feedback, onRegistered));
 
-        // Button action
-        signupButton.setOnAction(event -> controller.handleSignupButtonClick(usernameField.getText(), passwordField.getText()));
+        Button loginButton = new Button("I already have an account");
+        loginButton.getStyleClass().add("button-text");
+        loginButton.setOnAction(event -> onLogin.run());
 
-        return vbox;
+        VBox form = new VBox(16, title, subtitle, usernameField, passwordField, feedback, signupButton, loginButton);
+        form.setAlignment(Pos.CENTER_LEFT);
+        form.setMaxWidth(440);
+        form.setPadding(new Insets(36));
+        form.getStyleClass().add("auth-card");
+
+        StackPane center = new StackPane(form);
+        center.setPadding(new Insets(30));
+        root.setCenter(center);
+        return root;
     }
 }
