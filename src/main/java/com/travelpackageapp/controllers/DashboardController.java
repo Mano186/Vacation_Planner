@@ -21,6 +21,10 @@ public class DashboardController {
         this.bookingDAO = new BookingDAO(); // Initialize the BookingDAO
     }
 
+    public void setPrimaryStage(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+    }
+
     public void handlePackagesButtonClick(VBox mainContent) {
         PackagesView packagesView = new PackagesView();
         mainContent.getChildren().clear();

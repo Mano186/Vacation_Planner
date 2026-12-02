@@ -17,6 +17,10 @@ public class AdminLoginView {
     private final AdminLoginController adminController = new AdminLoginController();
 
     public void showAdminLoginDialog(Stage primaryStage) {
+        showAdminLoginDialog(primaryStage, () -> { });
+    }
+
+    public void showAdminLoginDialog(Stage primaryStage, Runnable onPackageAdded) {
         Stage dialog = new Stage();
         dialog.initOwner(primaryStage);
         dialog.initModality(Modality.WINDOW_MODAL);
@@ -67,7 +71,7 @@ public class AdminLoginView {
                     return;
                 }
                 dialog.close();
-                adminController.showAddPackageDialog(primaryStage);
+                adminController.showAddPackageDialog(primaryStage, onPackageAdded);
             } catch (IllegalStateException e) {
                 System.err.println("Unable to sign in as admin: " + e.getMessage());
                 feedback.setText("Unable to connect to the account service. Please try again.");

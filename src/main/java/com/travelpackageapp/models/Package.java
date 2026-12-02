@@ -20,7 +20,11 @@ public class Package {
         this.description = description;
     }
 
-    public Package(String text, String text1, String text2, String text3) {
+    public Package(String name, String destination, String activities, String description) {
+        this.name = name;
+        this.destination = destination;
+        this.activities = activities;
+        this.description = description;
     }
 
     // Getters and setters

@@ -1,81 +1,76 @@
 package com.travelpackageapp.views;
 
-import com.travelpackageapp.controllers.PackageController;
 import com.travelpackageapp.dao.PackageDAO;
 import com.travelpackageapp.models.Package;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-import static com.travelpackageapp.views.BookingFormView.showBookingConfirmation;
-
 public class PackagesView {
-    private PackageController packageController = new PackageController();
-
     public VBox getView(Stage primaryStage) {
-        VBox vbox = new VBox();
-        vbox.setSpacing(20);
-        vbox.setAlignment(Pos.CENTER);
-        vbox.setBackground(new Background(new BackgroundFill(Color.LIGHTGRAY, CornerRadii.EMPTY, Insets.EMPTY)));
+        VBox root = new VBox(20);
+        root.setAlignment(Pos.TOP_CENTER);
+        root.setPadding(new Insets(24));
 
-        // Header
-        Label titleLabel = new Label("Available Packages");
-        titleLabel.setFont(new Font("Arial", 24));
-        titleLabel.setTextFill(Color.BLUE);
+        Label title = new Label("Available Packages");
+        title.getStyleClass().add("section-title");
 
-        // Display Available Packages
-        VBox packageList = new VBox();
-        packageList.setSpacing(10);
-        packageList.setAlignment(Pos.CENTER_LEFT);
-
-        // Assuming you have established a connection to your database
-        // Create an instance of PackageDAO with the connection
+        VBox packageList = new VBox(12);
+        packageList.setAlignment(Pos.TOP_LEFT);
         PackageDAO packageDAO = new PackageDAO();
+        refreshPackageList(packageList, packageDAO, primaryStage);
 
-        for (Package packageInfo : packageDAO.getAllPackages()) {
-            Label packageNameLabel = new Label("Package Name: " + packageInfo.getName());
-            Label destinationLabel = new Label("Destination: " + packageInfo.getDestination());
-            Label activitiesLabel = new Label("Activities: " + packageInfo.getActivities());
-            Label descriptionLabel = new Label("Description: " + packageInfo.getDescription());
+        ScrollPane packageScrollPane = new ScrollPane(packageList);
+        packageScrollPane.setFitToWidth(true);
+        packageScrollPane.setPrefViewportHeight(420);
+        packageScrollPane.setMaxWidth(Double.MAX_VALUE);
+        VBox.setVgrow(packageScrollPane, javafx.scene.layout.Priority.ALWAYS);
 
-            Button bookButton = new Button("Book Package");
-            bookButton.setStyle("-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-size: 14px;");
-            bookButton.setOnAction(event -> {
-                BookingFormView.showBookingForm(packageInfo,primaryStage);
+        Button addPackageButton = new Button("Add package");
+        addPackageButton.getStyleClass().add("button-primary");
+        addPackageButton.setOnAction(event ->
+                new AdminLoginView().showAdminLoginDialog(
+                        primaryStage,
+                        () -> refreshPackageList(packageList, packageDAO, primaryStage)));
 
-            });
-
-            VBox packageInfoBox = new VBox(packageNameLabel, destinationLabel, activitiesLabel, descriptionLabel, bookButton);
-            packageInfoBox.setStyle("-fx-background-color: #f0f0f0; -fx-padding: 10px; -fx-border-color: #ccc;");
-            packageList.getChildren().add(packageInfoBox);
-        }
-
-        // Add Package Button
-        Button addPackageButton = new Button("Add Package");
-        addPackageButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px;");
-        addPackageButton.setOnAction(event -> {
-            AdminLoginView adminLoginView = new AdminLoginView();
-            adminLoginView.showAdminLoginDialog(primaryStage);
-        });
-
-        vbox.getChildren().addAll(titleLabel, packageList, addPackageButton);
-        vbox.setPadding(new Insets(20));
-
-        return vbox;
+        root.getChildren().addAll(title, packageScrollPane, addPackageButton);
+        return root;
     }
 
+    private void refreshPackageList(VBox packageList, PackageDAO packageDAO, Stage primaryStage) {
+        packageList.getChildren().clear();
+        for (Package packageInfo : packageDAO.getAllPackages()) {
+            Label packageName = new Label(packageInfo.getName());
+            packageName.getStyleClass().add("feature-title");
 
+            Label destination = new Label("Destination: " + packageInfo.getDestination());
+            Label activities = new Label(packageInfo.getActivities().isBlank()
+                    ? "Activities: to be announced"
+                    : "Activities: " + packageInfo.getActivities());
+            Label description = new Label(packageInfo.getDescription().isBlank()
+                    ? "More trip details coming soon."
+                    : packageInfo.getDescription());
+            description.setWrapText(true);
 
+            Button bookButton = new Button("Book package");
+            bookButton.getStyleClass().add("button-primary");
+            bookButton.setOnAction(event -> BookingFormView.showBookingForm(packageInfo, primaryStage));
 
+            VBox card = new VBox(10, packageName, destination, activities, description, bookButton);
+            card.setPadding(new Insets(18));
+            card.setMaxWidth(Double.MAX_VALUE);
+            card.getStyleClass().add("feature-card");
+            packageList.getChildren().add(card);
+        }
+
+        if (packageList.getChildren().isEmpty()) {
+            Label emptyState = new Label("No travel packages yet. An administrator can add the first one.");
+            emptyState.getStyleClass().add("feature-description");
+            packageList.getChildren().add(emptyState);
+        }
+    }
 }

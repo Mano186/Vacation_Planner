@@ -25,6 +25,7 @@ public class DashboardView {
     }
 
     public Scene getView(Stage primaryStage) {
+        controller.setPrimaryStage(primaryStage);
         HBox hbox = new HBox();
         hbox.setSpacing(20);
         hbox.setAlignment(Pos.CENTER_LEFT);

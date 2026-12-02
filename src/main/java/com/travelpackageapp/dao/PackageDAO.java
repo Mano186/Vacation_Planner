@@ -3,39 +3,37 @@ package com.travelpackageapp.dao;
 import com.travelpackageapp.models.Package;
 import com.travelpackageapp.utils.DatabaseConnection;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PackageDAO {
-    private Connection connection = DatabaseConnection.getConnection();
-
-    public PackageDAO() {
-        if (connection == null) {
-            throw new IllegalStateException("Database connection is null");
-        }
-    }
-
-
     public void savePackage(Package pkg) {
-        // SQL query to insert package into the database
         String sql = "INSERT INTO Package (name, destination, activities, description) VALUES (?, ?, ?, ?)";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, pkg.getName());
             statement.setString(2, pkg.getDestination());
             statement.setString(3, pkg.getActivities());
             statement.setString(4, pkg.getDescription());
             statement.executeUpdate();
         } catch (SQLException e) {
-            e.printStackTrace();
+            if ("23000".equals(e.getSQLState())) {
+                throw new IllegalArgumentException("A package with this name already exists.", e);
+            }
+            throw new IllegalStateException("Unable to save the travel package.", e);
         }
     }
 
     public List<Package> getAllPackages() {
         List<Package> packages = new ArrayList<>();
-        // SQL query to retrieve all packages from the database
         String sql = "SELECT * FROM Package";
-        try (Statement statement = connection.createStatement();
+        try (Connection connection = DatabaseConnection.getConnection();
+             Statement statement = connection.createStatement();
              ResultSet resultSet = statement.executeQuery(sql)) {
             while (resultSet.next()) {
                 int packageId = resultSet.getInt("package_id");
@@ -47,7 +45,7 @@ public class PackageDAO {
                 packages.add(pkg);
             }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("Unable to load travel packages.", e);
         }
         return packages;
     }
