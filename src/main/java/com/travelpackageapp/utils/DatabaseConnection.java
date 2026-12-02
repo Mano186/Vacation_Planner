@@ -5,9 +5,13 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DatabaseConnection {
-    private static final String URL = "jdbc:mysql://localhost:3306/mydatabase";
-    private static final String USER = "root";
-    private static final String PASSWORD = "Mydb@9121";
+    private static final String URL = String.format(
+            "jdbc:mysql://%s:%s/%s",
+            setting("DB_HOST", "localhost"),
+            setting("DB_PORT", "3307"),
+            setting("DB_NAME", "mydatabase"));
+    private static final String USER = setting("DB_USER", "root");
+    private static final String PASSWORD = setting("DB_PASSWORD", "localdevpassword");
 
     static {
         try {
@@ -24,5 +28,10 @@ public class DatabaseConnection {
         } catch (SQLException e) {
             throw new RuntimeException("Error connecting to the database", e);
         }
+    }
+
+    private static String setting(String name, String defaultValue) {
+        String value = System.getenv(name);
+        return value == null || value.isBlank() ? defaultValue : value;
     }
 }
