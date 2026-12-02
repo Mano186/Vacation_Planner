@@ -19,7 +19,7 @@ public class Main extends Application {
     }
 
     public static void main(String[] args) {
-        system.out.println("App Started : v1.0.0");
+        System.out.println("App Started : v1.0.0");
         launch(args);
         
     }
